@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GTR 4 — View Details</title>
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent:#ff3b30; --muted:#94a3b8; --glass: rgba(255,255,255,0.04);
+      --radius:14px; --max:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial}
+    body{background:linear-gradient(180deg,#031226 0%, #071028 60%);color:#e6eef8;display:flex;align-items:flex-start;justify-content:center;padding:32px}
+    .wrap{width:100%;max-width:var(--max)}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#ff6b6b);display:flex;align-items:center;justify-content:center;font-weight:800;color:white}
+    h1{font-size:20px;margin:0}
+    p.lead{color:var(--muted);margin:0}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:var(--radius);padding:20px;box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+
+    .grid{display:grid;grid-template-columns: 1fr 360px;gap:20px}
+    @media (max-width:880px){.grid{grid-template-columns:1fr} .right{order:2}}
+
+    .hero{display:grid;grid-template-columns: 1fr 340px;gap:18px}
+    .media{border-radius:12px;overflow:hidden;min-height:260px;background:var(--glass);display:flex;align-items:center;justify-content:center}
+    .media img{width:100%;height:100%;object-fit:cover;display:block}
+
+    .meta{display:flex;flex-direction:column;gap:8px}
+    .title-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .model{font-size:22px;font-weight:700}
+    .price{color:var(--accent);font-weight:700}
+
+    .specs{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+    .spec{background:rgba(255,255,255,0.02);padding:10px 12px;border-radius:10px;min-width:120px}
+    .spec b{display:block}
+
+    .right .card{position:sticky;top:32px}
+    .cta{display:flex;gap:10px;margin-top:16px}
+    button{padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+    .btn-primary{background:var(--accent);color:white}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+    .gallery img{width:100%;height:80px;object-fit:cover;border-radius:8px}
+
+    .section{margin-top:18px}
+    h2.section-title{font-size:16px;margin:0 0 8px 0}
+    .desc{color:var(--muted);line-height:1.4}
+
+    .tech-table{width:100%;border-collapse:collapse;margin-top:8px}
+    .tech-table td{padding:8px 6px;border-bottom:1px solid rgba(255,255,255,0.03)}
+    .tech-table td:first-child{color:var(--muted);width:45%}
+
+    footer{margin-top:22px;color:var(--muted);font-size:13px;text-align:center}
+
+    /* Simple modal */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,0.6);display:none;align-items:center;justify-content:center;padding:20px}
+    .modal{background:#071428;border-radius:12px;padding:18px;max-width:720px;width:100%}
+    .close{background:transparent;border:0;color:var(--muted);float:right;font-weight:700}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">G4</div>
+        <div>
+          <h1>GTR 4 — Vehicle details</h1>
+          <p class="lead">Performance coupe • Track-focused • Modern classic</p>
+        </div>
+      </div>
+      <div>
+        <small class="lead">Quick actions</small>
+        <div style="margin-top:6px;display:flex;gap:8px">
+          <button class="btn-ghost">Compare</button>
+          <button class="btn-ghost">Share</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="grid">
+
+      <main>
+        <div class="card">
+          <div class="hero">
+            <div>
+              <div class="media">
+                <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIAJQBDQMBIgACEQEDEQH/xAAcAAABBQEBAQAAAAAAAAAAAAAFAQIDBAYABwj/xABIEAACAQMDAQQHBAUICQUBAAABAgMABBEFEiExBhNBURQiMmFxgZFCobHBFSOC0eEHM0NSYnKS8BYkRFNUorLC8WNzg4TSRf/EABgBAAMBAQAAAAAAAAAAAAAAAAABAgME/8QAIhEAAgMAAgIDAAMAAAAAAAAAAAECESEDEjFREyJBBGGB/9oADAMBAAIRAxEAPwDzaxspZbnPdeovterijrW80RVJCsfXEa8E/mKtErs5wo4ZV24z7/fQe5vPWb9/PzrgTcmdzSiiW57hWZB9keLYA+XjQotFuO7P7NNMm989c/ZpTNGIzH3ZyPZ9Xx+NXRm2Sd8og2mIEE4BZelVSsZk7zCs+3AwMc1YKEFJmcAqvsL15rvRXbcQOAM8jy5rSOIh6UJJnRi67QTwRjNQF5XkXqvONoJAqaRnYmMesScY/jSvFIgJB3EnB8R7+avKshl60mYQGIMgYnKljnFTRWwuTvmlZz02qcKf4VVsrF3kSV12lTgDzq9dSzJcBVCpgetnoazlL0aq60ki02IM+yDBxtDbOB+6rZ07ZAC0j93uAwDwc8jr06ffRPS4JBB3l5Iu2cbyqnpUWo/q1lUR8xy4UjwAxxj681k5NlpIo3Oj2Uiy3Nzub1Dj+9jwJrPxWkdvOG7x5Nh9pQSDRq8juL9DvbG0lkUDhRQxtNlcEpksOoJx061cXS1kTV+EWtJvI5J2QJ7Qxk+/3edXRo8F5PIySssUSnPiN3+c1W02zZRnuyDzkk9Kvhp/VhWHMfGR4Gok/thovGmYkifvcRrtCk491ErEiHfKsYEgA2sg8fE0a/RscjBHbEKnIUDAH0qaaytrYb1jJYDknNHe8EofpTgLzubmZwGHCqGxn5VTutQcyMqquAcbWXgmiFwy8DZIGK8P5ChNupe4mSXPub+FXEmSskjWR42Z3IYjkKAA1QukG/bEkaqgHKY4I8TUqsGUxBmkfOP84qpeW8sc0iyZHhjaOmPdx4VaZm8K0kZlLqG/VHBkkHVun7qd6CskgdGAQn1Rkj4fhReXTxa6MTg9+6bpMc4JOfuqspktGSH2sYJYce6mpDaoLtZGOzWMOoViCOTnNLLJHaAJK+E8guQB8amhlWSdmlkHC8DHhVC9jMiGTAKdOKzWlsgmljn2siyrGCc7RkMvT5VBJp8QuVJhV4Qf51CzMODwfdkD76qPdXNvF3cbvGu4+zXbb2c+k7ZEjwDu93n9atKiXqLkpjvblIh/NI4I5Ktkc9PHrRBEdlYGKQxg8uxwMe4Z91CGuN869yjIhwGVuTRgyOIk2gqD9g/Z99RNlwSoE3yJvMyOfZ6MMiq8KGddkcEYCguSea0JaIsq3Ma9M4Ujn4+VKO52kxWwij+0wOc8VNh10oyL7GcZx4DFUpolMrExsfeMmikcTDEnHAAx5rxUTxjd6+c+6pTKkgnIyGFzEpkkX2V/j8KB6gJ2RVlgVZT1C+FaA9wjMCefMtgUInKvKzkjb7j1xxS47sudUDobZjjvVKD7QB5NTwwpJdbHY7AOVB5xSXE5Y7Y+BVcPKG9QqCfrVXbMW8wv3BjYYJjhHQHPJ8s09FlNqsCBWO0HPTihkVvdPcgkhl2nC46GjemaTfTSvJcFgfMHPGORVtpLWTGLsrWloEZiFQzn+t0X3/Glj0pFn3PKx3HPHPPWiN2qRsyoVLIDv+NM08tBKWnCyMTlQvUVDlas1Ua/CGRBFISAzP0x4U9LCQSiMlhvb1lcDpS6pLK8sbKoBHODwfpTZr2OdMspDDJ5OTn/ACKmNscq8BmOR2E0XqBUUrHjnAGT86HarMHY2al2Y4aaXrubPSoZ3zKFllzlOo8Bj8atxxhlS4LjdtXeGGecDgfSk8BKykbfEjspYkcNnypREZHbbkjzIq8zLEzLME9wBPJNV4mmDCQqkaA4xnrTTtA5JOieOMbwMcY6edWH3ZEZQBSfDpVN3AcyyyZj8MkACmC7MsmYhKVH2Y42fd9BR0b1Cc0i53BkDINpx4gYxVa9tVZllMsryRLkbG8aJW9rqV4M22m3r5GOEVB/zEVdbsxq8cXey2aqP7dwoP0ANXHimyZcvH7MxGx3MZF2oBjzJOOeaTTE3G5LqQScA9etai07N6ojPGlvaIIz1kuM5z5cZpy9ktUiZsJYHe2/Bnc8/wCGr+KX6R80DJCwEc7bm5B67sfWh+qxJZqgicd44IOefn91b1uy+q79xgsMnn+ek/8AzVPVezzwQS3d7p9rL3al22XLBiFBJxkAdKtcb9k/LACidbnRwtwn60+sEXgsP8ihSK8t7PI6n1fDHxOPwrf22l6EvZ+21i6FzFG4GxC3rEkkBR8cVm7y47MW80iRxXpk3+uY5d2D8ar4pIPliQNGnow2lt+eCR4UIKX0sxTftiGfVHU0Zm1jSPV2rehB/Xi3AfSnrsvlV7eRE4yoA2s/lwazjCUS5TjICzRNE6SEYzwwYdartMXLCNWzuwP7Q8vvrRNI00YiuI2Dg85GNtDrmBGcB2wQ5PHh08KSbT0bSZQt3ayue7lXkAA+OOM0Qe7SWRVfAxxkDzqL0B5mj7oRrwPHGetTTWceBnYpUAFU5J+NQ9H4Q2ZoLZAqoC7ngnoRTrZ7l7f1F7xOnqn2RUtrEbxo4bpFTbuwyr1qP0WS3kfuy0YRugOAPfVUqE27JGKwQO0vDLjanOaQLLN62wn5VVunlvJkVJDIcja5HJNF7Bu5iKXdwkLhiMFc5+dTXoFL2AruV5C3enHzpqBeAy48gBwfOpJ1geXfbZMZ4B8z44J6VzMsHqj1T4k84+FQnRVWQ3MaFugBz4VEqZk9leKlaI78jLqeV8z8vCnQxbnwyOqg+scDcPl41asVJBbs5CZLtWI+Hz8/dWuMS7GVXxsHRT1P0oHYLHbDjfGCA2enPv8AdRLTruG6ilh3sDw8zHjaMngY/OseROzeADuIooppIkiVnYnEg5JNV+6a2EciLubcQzE4xTNZvVtb9mtVOTJgZPsj+NTWsoucTTJLtHVVx6x+GPvq2qSITtsZO8zvloo13DOep+VVhGXyVRStTTXcZuNzRHAGcBsqDUE0gkUxpw/VseA/CtONEcjJbGAs7TyHIAOCw4HFEJZltoshWY5BwMAE+NULOXC91a20spGc7EYkjHQjpXXUkVhLJHNbvIzq2yCXOR/eBxtP3UOGjUusbH3F/GF72bAGMkhv3UOGoTsJFhVlixxJL9jzI8PrULi5vLmFRE1zM7fq7aLjgeOPD+8a3eg9kUtRHc6yiyy8FbfrHGf+4++tIcZy8nKZ/s7pOsajN6VbW6bTnN1eZKkf2V8fu+NbW10dbCPvLi49JuDyWZMKD5ACiUtyQNqnaOgUDoKGXl28alc78+Y4rZRijmlOUiWW8vpikdpesZCQFiTj/PANKkOvKjI0kLXExAj7xsqijJJOAeegrN6vrD2FxbNakJOuZM9RyCo/E0Pk7Y667DF6gIzwIEHOPhWlv0RoR1yXVtF7s3T257zhXiYnB+YFCF7TXIb/AFiVz793NQapLq2pqrX14JivKIxztzWZui8Tssjxl/JTzRhSTNVcdqSgyskrftVWg1S51+5h0uAyB7uQR5ZsgDx+786yolaUiMe15GvS/wCSTSwBc67driGBDGhA8ANzt8cfjSUVZosNBe26X3afTNFjT/UNJthNKPAu2FQfIA/WtK1lZkYNlAM9RsHWgdjfW+mAXuplvS9XuCkSxxszMwY4UYGPaZsZ42gVshp8gwZJY1wOR1rXCZdjPT6FpcwzJp9u2Ocd2Ky3avsil1bR9yyLMhPcShcbP7PHh+dHP5Qpr/SdGe807UY49jAOvdgkgnwPga8mj1y9uLnvpLu5e5B9VnJOR4j8/lUTkllAk1thDTtXBLaV2hQqyEotyOCp6cmrGp2ktlGrGKOdGI2zge0PI0P7WQRXFvba/bKO5uDsulBxtlHj8DUGidomsFNpej0iwb1WRuTGD4geI91YySb06IyZMzSSgKABg9cdfpTEjZJAknRyM454ozqlrb2lst7bx3FzbuRkW+DgHoff+PnQGbU9OEq95Zap3jj1V4G7n3j8KzfGX2QdPd25VrF/1UftA88+402RY5Y5JbtuTyqqAc/H30MTUrSNwE0fVFBHrAjgnzI21K13ZXc8Nva27d8xwARgj45+FS4YNS0JrpkQgKrtUH1tzJll+FRJb2bO8V1DOTHgLvx5eFXYYGntVWM5ZPaLNh8A/wDmqVykkUzFH4fkH2sjzrFOT8G/WJfSXT7aRIz6K+M5UYz+4U+4s4bgk28OCoPCJkH5kUIm0Vob6Ge3ujJ0zknNHpm/VIZpCXzjcvFTJeGio7aZnrqSO2xuVu9XrlQuPpVe2DSTJ3OV5zyOtGr2zsZpUZ5JJHzlsKM5pP0cCCbZpQUGF3HI/Ktk3Rk/IEvr5Z2eNnkR0GS7AMR7vf8AlRXTDH6BusZPRVPXd9rH2s+PQ8VNH2fjm7ppIArIMFs9efjRKHRUAKgHYeNo4A603xymqSEpxi7sDmKJoxLI+9x1Zh6xPu54FD5o7iYZgjlyx9kjCgVtItIjUACPgVZXSieFQ48ttXH+NL9JlzJ+DBQ6Td7sso88lh+VEbfSLnlhIIyB6pRCfyrZJpDDpEwPwqYaPIcbk497VquAz+Uz2mG50uzkhtZJYHcHdJGi5OfLdkZ+NCrjs7YyxkP6U8rMWlnecM8pP9Y48PdW5GjnphR7s1KdIhiIM29z/ViWtPjyiHNMw2naQdNZjp8r2+/2nQncR7261agsrsTFlvL2RyOnpMx/7sVrmtxFxFYBcfal5P0prR3TKd9wsaeSsEA+lUoUS6YAWw1Qr+uQhP61xg/e/NOFuVG2a7tceWDJ+AI++jcWiPN64dZPNjk0Rg7PW6473L/hT6E2jHNZ6XIQZ7WGc4wC1mvT5n8qemlaS49Ts5ZyHwzAvP0Wt7DplrF0gU/GrAWOMeqqr8FqlFCswUXZi0mAI7MWSf8AxgfiKlfsJY3IxNpluo8u8YAfQ1uSQACBUM15b2+3v3RM9CxxT6oVmKT+TTRtrARPBuUgm3mk3EHwBYkD6Ub/AEI2m9mhpWl3KQxpsXvHiLt7Y54KjPyq9Pr+nRZ/W94R12AmgWqdrFaFkiiVU65bk8fhRgawDrusazDr1jZafZWCrE3d2UndCR4iB1DNxnb7qt3M/b6UnfPLz5W4I/5Yxx86o3F+Xu/SY5O7mDEqwwdpNTjtHeooHpsv1xUuitBmqaR2z1K1e3upJZon4ZTBMAB9DQdOwevqVeK2YFTnPdP+YrUv2hu39q9m/wAZqP8ASkjnMk8jH3uTU9IsNBEWh69Y6bc2MthvSYhkKkKUYHIbn/PFBoexGtMu0xwDPOWlGPh862f6YtbdN1010WYhUWGIvk+854p73skLGOZJIpEGSkgwRx5U+sQtoj0LS9Qs7VILx4SI4lRdhJLYzknIGMrtH7PvqnrXZqS71e3v7eYBo8ZVwNvHl8fyq5+ks+Jp6XcknsoWocIspSZENNuVvA6xKIucqH4GfKp5rVTulZCrrwrEkEY8aUvcnpGwpVkutuzumI8R51zz/jxXg3hzewTd2ZeOSZ3UvgglsFl+/jis9cpdRMsfed1tHQknxrTXUJAEmzLsrLl1z1PT7vwqrfQhnjAIkYINzBc5P/nNca+rOhrshts9yLtt0SrEv2y3Ph/GpZr4BiDCDjgNihvdXDkPHIJUbI9TpilZb2aYpbQ71UBdg6Z86tJNkq0jXdltFm1eKS4kjPoqMQxVgD8adqSwaI0hvpZVtFYd3IkXedR0OKb2c1DV9Ito7b0SOSNsl1E23k/KoO0thqur6PKsFixla63vGkm7jaOcnFdEI1RzzelM9ruzajIvrv8AYgA/Gm/6adnh/teqn4In7qyK9j9fRQG0ec58NyfvqSDspr0cySHRrklZEbA2dBnOOfh9K1szNYe2ugxAF7rWUHhlVX8qeO3GgcZ1DWVz5lf3UB13Rtd1a8tpDoNykcZYMrFOQcAdD5AUOXshruSP0JdEbuOVxj/FRY2bWLtvoRIVdT1TJOBnZ+6tFqdzdabEhAu2mYAxxTqhEhOABwQeSRXn/Z3sNrFx2isRcaXPDZCdZJZJCuAF5xwfEjHzr0jtJazTatBeC6s1MEoKQTy7cgA45GfGnbJdBuPSNTu4Q091DbOQAyRxbhnxwSefHwqGTswLhHR9Xv3cA4GQg6Z8BQeS515odiS6UcElWN+R1/ZpJNS7UiIRrJo4IXbvOoHPT+5S+wYaC17E2aJ/rFxcTsCdolmZhyPjTtZ7N6XDpErrbwrJHysigZU0Ig1/tEiAMmgCUcNL6WzEj4baqXsmuaoncvqOlQqTlhDvfNUrAu3FhFpWgtficJcxL3kckQ2d5/ZYdGFG4riN0XPXArM3Gga3fWUFrNqdq9vEwYDunGcHOOvuoounagMA3VuD5bW6fWtEQwvlWFRlBmqCRSxZL6jDkcYCg/nQvtZdXdnpLdzeqbi5zHEpRUHTk58MCndIQG7Y/wAodlokrW1oFlnHtcZwfcKw8v8AKPJqDql9vCA8ERjA+hzVVNO1Dfviv9MmuG5ePeOT8TQzULJGnEGo2XoF03sSoPUc1m2/JaRq2vfSYQ8D7gwyrL0NRrd2DafcRTpP6aWHcvu9QDjOR8N31rL6FLPYX76bc5CPyozxu93xFHREXZmYjk9MVDky0iI3ByctzTTPyMk1eTR3cByFAIyBmnjSGHs9386XYOpRWYipkmbHQ1cj0uXOSsZxVgWFzjAdAPKiw6g/vH8dw8seBq1BO08p70liVYsxOScKf3VL+jZs5EYb9qnx2Ei94zRhf1Tjr5qQP+qmmFFi1vLS3Kt6MJCOfW6EUTPaUd3tisLSMeGFOfxrLI8kLZCAkcEEZHwptxO6xl0QI/hxwD/DrWnYmgxNrchk2GSJGb7OearzX9ztJMpPhjpWJ1PS8sXwe99oyM+WJ948KKaFqUtzYBJjmSJ+7cnqR4GspSbLhVmm02b1NpDO3JGOevjTpruOGRiqKdzHoPD/ACTVG3neJiqhgWAxg9Ov8KdOZ8juVMiEZDHxrhlrOuPgdbiS1UrsMcYGRvAHFP022kvNQjW1cxM2STJULTAYPdgk+ruwSaZJqHoS95cO8a49pMZGOeRTg9CeItWt9fm+vLcls2svdllbg8A/nR+HtMkAMU2oqpXqrygGsXYa3pkuoSXMl+0jFN0hMBTIA6nHXFZ7ttEo1dpFHqyRqwIzyDXWjlbPWH7YnvGgthDcnjDCVd30p69qrtf/AOdn9ofurwm1LxskkLsjr0dTgiiC3+oZH+vXPP8A6hqibR7Yna8qAZ9KXb4ncBRu37RaROqsy2akjO0uMg187TXmoTIYpL6d426ozHmqpiYHkt9aVMD6dj1bSJATELd8ddmDilF5pB5EFqD5mIZNeAdiZGt9fQFyBLGygbsg9K3j6jZd6YpNTsYnHVZblEx9TTTEajtF2sttG3PbaRDdxBMsylQQfhigOlfyoJql1Lb22gxI8UZk/WuMcEDHA99VZbzTZrOS2lv9IlVzy4vIt2PIet+FUNM0/s3pzzSQXWnFpoWiYvqanCnHPtdeKqwNx/pLqCxTu+n2EQt2KuTux9wqez7XQ3VnHMIkjLdQvOD7qza6xAkMkKa9ZMkhy6tqCHJ+tVTpt5N69o9sYjyrJcpg/fSi3YOjVz9pEZuA5H97AoVNqF1qt8lnZll704+FD00jUSuHlswP7c4/KiegKumrealPcwSNaRFgIiSR93urWyKQ6W/0fQdQTT447jU9WkkSIrGeFdiAAT0HX30D/lLuJ21S39MhtZLSzKxzQBsqXboPeOQfDpVj+T609K7RG+uAG9HV7mRj/vGOF/E/Ssd2pkv9X7XXqC4hjszOWBmfauFHUk1EpDSMlf3Ho+pzNbiNY2OVQD1QD4Cj2n3TyaSv6Uikk01n7t2Y5aA+DL44qOWxeOItNbQNDNNtjuQQ2/bxwefVPuoXNqLy3kduh/UhwrDON3h/4rOyqLeoQSWUxglbfPaESQSZ9tOuK19lCjSmVjhQQygfa/8AFZe8AbTrWQndJayNbNn+p1X7sVq7Ka3Oj2rJLG0oUAruyTx/GiRUS4l+FQL3ERwOpGaZJfbyMxxDH9VMVnDfz5KCNuCRwDzTRc3pPqwSf4TSQM0ouh/VFOFwp8AKzqyakelvJ/hp27Uz/QMPiQKYjRLcLUgnzG+2QoMAFh8jWb26oesQ9w3DJ++iDwXkMYikAMvWQY6Hy60wLwWDcdxZz1JNDtReGW/ggUrEiRtKzFcAeR+41ETdJjeAufND+/4UAvrp7i+v42JDd2sS7Ez4fPnk0xMrmVofQzNk3hLtMxx6yk8g+dGOyUC/pq/tWx3bIGBqrqOlXWlXFp6fZyLcXaZiDkMcYP0+HWjGj2kthqUs13GqubOM7GbGevJPgKloaehLVrD0eCP0JN8hJLFqhh76JAJE9IcjJOQoHuFWGv7bAFzOjsFyMR+17gaia4tCFO5OfDavFcUm0zsUU15LMOl+qRJwRyNqeOPwp152fjurWSJzKobhpO5YhRRb9KQHpdRH4H+NUNY1a3GmXHd3cJdojt9fr8Oa0jx07M5TtUYS27LXkUU6wTWcnfrsDC4AIGeeMVe1vs5qF5pcF0sXeSW8XdTonrMD4dPCs2tlcKG7m7YjqM7gM/hV+HULyKNB6ZMZFXDMrn8a6TD8A6affW5xLaTqPehqVlcAAxuPipo2naLU4/Z1S5H96dvzNW4e1eq9P0tIfi4P40xGZUZChgVx44pd2Ohz8q2EfaPU5OTehz/aSI/ilOXWtRJJkMD/AP1oD/2UrAzOhM0et2TKrZ7zwHuNejjTJ71mFpYvKANzPtAUfEngUFi1C7lO0yRJnqI7aJD9VUGqk/aXtPYO9vYTSxWqn1WyQp+vFCAG9sNOY3cItIhcvGpEncqWUc8etjaflmgN1bahOVL6cV2rj1YseJPz6458APcK0M3bvtVGQrX8znzTBx9FqH/TrtTIdvplyPfgf/mmIzbadeA5a0kX9mtx2Su5rbR40kLKyMV2kdB4UPn7XdrbYKZ57n1uh2rz/wAtdBc31/Cb29klMpOBuJ6fLFPQNiNQaSPBOakvLrb2ZkgQ+vc3K94B1Cjp99YWTWbqD1RHEwHizPn/AKqh/wBI79ZDIiQrIeCVLg495DU7aFh6v2UAstC1CePDXErhMA5IVR1x1x6zV57o1jqHaG+1W1tmjwZT3MkxAjyrZwT78ccHnFCk7T6gG9iGQk+OWyeniT50ZbVz+jrbSrKKe3N3613chCDzknDY+0fp0pYwLR0mxs+zqTXWthXe7ZZrWIYSPDAMx4yMYPxJGKE3Wh6Pcs11puqxmRWDbA4Pjnp1o/3DXfZa+0y4jPpEUe+FpEw0oHKk+fIxmsd2V0T0+X0q7tzLbKdscXQzSHoo91N1+AGtVso10Ge+WPZ6RdqY1J5GF9b76LaZNImkWiJKEdowGfrgY+Pjn7qq9rZY4ksdG75VS2YLNNjIEjEbj8hXSaHYxqBc6luAHAEqgEfPFFDstn0OMBp70FiTkGU8fSq8t5oynm4Un/3ZT/3VSa17Pxfz00JA6brg/lmmG87Mx8K1ux90bP8AeQKqibLT6po6dJAf2D+Zqu+s6X0BJ/8AhT91NGr6Ev8ANxx/HuVX8WqRdbsPsGJfjNGo+4Gj/RiWut2ltMJYEmVx0ZECn6gVPc9pLWVy80MrSNyXdiWP160iavaMMel2Sj/3ST9yClF3p8rqG1K3xz6oV+T/AI+lK/7GVJNftEz7QXxD9Kzem3T+nTTx8SSFnXnoeoFS3mv3SyPDJb2TbcqSYt2ffyaFW83cSpKp5U5NS2Br7vVr+41PTGvd1wHiQx7wSU5OfxNbO+sDqvaGfukVYreGKLfJyqkDOPPPPl86yuka3aWiJPIjufs7R1xyF3eAzya0Wjaj3Vrm4mQ3EzNLKQftMc4+XSpk8GlpZuuztzNJuF2vkwMjD8F/fSf6Mz5P+sxAZ4wzfuFWl1MHgMDUvp3m1YuFmy5EsEN7EowvfH3YVRQa503SZFO3ToYyepXNMLSn7VVJjdH2StUQNn0Oxc+q86H+xJgVVk7OQEZj1K9U+9s1FcRas/sTBflQ+a01w/05o0Gi+3Z/HTVpM/8AqRqaA6jb6lYF9/dTRA57xI06fSnzWGst7TufnVZ9M1JvbV248apMllT9JuPahiPxjFcdTB/2eD5of3099JvB1hY1GdMuf9y4+VVaFRcs3kucti0t1A43Oy5++p2nkhI23anHRVu2C/ShLadcf7p/8NNOnzj+if8Aw0WgoOrr7QqAwicj4k/XdXN2kQghoU+r/k1AfQZumxv8NJ6DP02N9KLQUHR2ijAx3aeftSfvpJdctpOHiU/3XcUD9Bn8I2+lcLK58I2+lOxUFv0jpZGZLZifcSfxpr6hpLLtFqRnxCc/9VDl0+7Y8RP9KlXR71/6Fv8ADTsKJo7nTo545IYpe8Vgys0nAIOc9K3NpcJrtu76nqEllOMd01rIyoVx9oL0PyrDp2dv2/owKvW2garFju5toHhzzRaA1UHZiKKUyntHH3RyHZ7gtvXrjzq3f65p+j25/Rp3zBCizlNixjxEa/may40fVX4e8Ufsn99OTsvJK26e73sPNeKfdfgurM9qepvdSkxswXPB8aHlXfAAY4rdx9mFXksvyWrMegKvRwPgtR2HR58trM3swsflU8ek3snswN9K9BTSnH9Pj9mphpkoHFwaLHRgouzt+/WID4mrcXZK9f2tgHxraDTpf+Jb5inegTeNy3ypWFGUj7GOfbn+gq1H2Mi+3K7D4VoRYTeFy31pfQJfG5b6mlY6BCdkLAe0jN8TUy9lNNH+z/U0R9Al/wCJb76Q2M2eLk/fRYUQW/ZrTYmDLaoD8c1fj063j9mBfjUAsJv+Jb76cNNlYZN09Kx0XUhjUdFHuqUIpHVRQz9GOODdNThphxzcmgZ1KxBquZKTvOcUgJyBSAL4kZqAyZOKQMD5/GgCfIHTFccEdagyPfS8DxoESAKetJsQnlRUe/iu3cjkUASlEPVRx7q7ZH/V+6oi2PEfWk3ZHDCgCXZFnG0fSl7qPrtX6VFuG3nk+dduGOppgS93H4KPpXFUBxtXPwqMMccGk7zjBzn40rAnCr5L9KT1QcfgKh3nwrt3GKdgWQQeORT88VVVh8PnThJjxosKJshui0m4e6oTIN3HSo+98OTz5UgLgkx41IJDjjGaoq+7wNP37ccHmgZbL5NKG8yRVTfXCTBycigC4JPW5PApDJyaqGT7/CuEhBxnrQBbD04vjxqpubxHNJubHJoAtiQUolHlmqYYkZJpVfnFAFzvwPIVwmz41T7z/Oa4PzQBcaUA8jNPVwR0FUdwPOea4znzI+dAylk0ufVz40ldTEJn1zTh0pK6gR2a7JpK6gBc04ngeFJXUAdznkk0xmIPFLXUAIGIpw55rq6gBjMQetOByK6uoA7NKCa6uoAWkZjjFdXUgE9rg1yMScHpXV1MCRTu61xO3GPKlrqAEZjgVyOWOT4V1dSA49AfEmnFiG48a6uoGcAMsPfSngZrq6gBg9bk9a4uwGK6uoAd0rmYgCurqBjguRnkH3U3NLXUAf/Z">
+              </div>
+
+              <div class="section">
+                <h2 class="section-title">Overview</h2>
+                <p class="desc">The GTR 4 is a high-performance two-door coupe designed for drivers who demand a thrilling combination of power, precision, and everyday usability. Tuned for both track and street, the GTR 4 offers advanced aerodynamics, a refined twin-turbo powertrain, and a driver-focused cabin.
+                </p>
+              </div>
+
+              <div class="section">
+                <h2 class="section-title">Gallery</h2>
+                <div class="gallery">
+                  <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="rear">
+                   <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRy1eztj2aWq5XYklqIkOPno89GPe21ckMHhA&s" alt="">
+                  <img src="data:image/jpeg;base64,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" alt="dashboard">
+                </div>
+              </div>
+
+              <div class="section">
+                <h2 class="section-title">Key features</h2>
+                <ul style="margin:0;padding-left:18px;color:var(--muted)">
+                  <li>Lightweight multi-material chassis</li>
+                  <li>Twin-turbo V6 with launch control</li>
+                  <li>Adaptive suspension & selectable drive modes</li>
+                  <li>Carbon-ceramic brakes (optional)</li>
+                </ul>
+              </div>
+
+            </div>
+
+            <aside class="card right">
+              <div class="meta">
+                <div class="title-row">
+                  <div>
+                    <div class="model">GTR 4 • 2025</div>
+                    <div style="color:var(--muted);font-size:13px">2-door coupe • RWD / AWD options</div>
+                  </div>
+                  <div class="price">$129,900</div>
+                </div>
+
+                <div class="specs">
+                  <div class="spec"><b>Power</b> 650 HP</div>
+                  <div class="spec"><b>0–60</b> 3.1 s</div>
+                  <div class="spec"><b>Top speed</b> 205+ mph</div>
+                  <div class="spec"><b>Transmission</b> 7‑speed DCT</div>
+                </div>
+
+                <div class="cta">
+                  <button class="btn-primary" id="viewDetailBtn">View full spec</button>
+                  <button class="btn-ghost">Request quote</button>
+                </div>
+
+                <div style="margin-top:12px">
+                  <h3 style="margin:0 0 8px 0">Quick spec</h3>
+                  <table class="tech-table">
+                    <tr><td>Engine</td><td>Twin-turbo V6, 3.8L</td></tr>
+                    <tr><td>Drivetrain</td><td>AWD (optional RWD)</td></tr>
+                    <tr><td>Weight</td><td>1,520 kg</td></tr>
+                    <tr><td>Fuel</td><td>Premium unleaded</td></tr>
+                  </table>
+                </div>
+
+              </div>
+            </aside>
+
+          </div>
+        </div>
+
+        <div class="card section">
+          <h2 class="section-title">Detailed specifications</h2>
+          <table class="tech-table" style="margin-top:10px">
+            <tr><td>Horsepower</td><td>650 hp @ 7,200 rpm</td></tr>
+            <tr><td>Torque</td><td>590 lb‑ft</td></tr>
+            <tr><td>Fuel economy (est.)</td><td>18 city / 24 hwy</td></tr>
+            <tr><td>Brakes</td><td>Carbon-ceramic (front 6‑pot, rear 4‑pot)</td></tr>
+            <tr><td>Suspension</td><td>Adaptive dampers, multi-link rear</td></tr>
+          </table>
+        </div>
+
+      </main>
+
+      <aside>
+        <div class="card">
+          <h2 class="section-title">Trim & Colors</h2>
+          <p class="desc">Available in three trims: Base, Performance, and Nismo. Exterior colors include Midnight Black, Arctic White, racing Red, and Graphite Silver.</p>
+
+          <div class="section">
+            <h2 class="section-title">Compare</h2>
+            <p class="desc">Quick comparison with similar models, customize options, or download brochure.</p>
+            <div style="display:flex;gap:8px;margin-top:10px">
+              <button class="btn-ghost">Download brochure</button>
+              <button class="btn-ghost">Build & price</button>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <h2 class="section-title">Contact dealer</h2>
+          <p class="desc">Authorize test drives, schedule service, or ask about availability at your local dealer.</p>
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <button class="btn-primary">Find dealer</button>
+            <button class="btn-ghost">Request callback</button>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+
+    <footer>
+      © GTR Motors — This is a template page. Replace placeholder images and numbers with real assets.
+    </footer>
+
+  </div>
+
+  <div class="modal-backdrop" id="modal">
+    <div class="modal card">
+      <button class="close" id="closeModal">✕</button>
+      <h3 style="margin-top:6px">GTR 4 — Full specifications</h3>
+      <p class="desc">Below is a compact summary. For a printable spec sheet, export or copy this section.</p>
+      <table class="tech-table" style="margin-top:8px">
+        <tr><td>Engine</td><td>Twin-turbo V6, 3.8 L</td></tr>
+        <tr><td>Power</td><td>650 hp @ 7,200 rpm</td></tr>
+        <tr><td>Torque</td><td>590 lb‑ft</td></tr>
+        <tr><td>0–60</td><td>~3.1 seconds</td></tr>
+        <tr><td>Top speed</td><td>205+ mph</td></tr>
+        <tr><td>Transmission</td><td>7-speed dual-clutch (DCT)</td></tr>
+        <tr><td>Drive</td><td>AWD (RWD available)</td></tr>
+        <tr><td>Weight</td><td>~1,520 kg</td></tr>
+      </table>
+      <div style="display:flex;gap:8px;margin-top:12px;justify-content:flex-end">
+        <button class="btn-ghost" id="printSpec">Print</button>
+        <button class="btn-primary" id="closeSpec">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('modal');
+    document.getElementById('viewDetailBtn').addEventListener('click',()=>{modal.style.display='flex'})
+    document.getElementById('closeModal').addEventListener('click',()=>{modal.style.display='none'})
+    document.getElementById('closeSpec').addEventListener('click',()=>{modal.style.display='none'})
+    document.getElementById('printSpec').addEventListener('click',()=>{window.print()})
+
+    // close modal on backdrop click
+    modal.addEventListener('click',(e)=>{if(e.target===modal) modal.style.display='none'})
+  </script>
+</body>
+</html>
